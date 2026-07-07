@@ -1,10 +1,23 @@
 import React from 'react';
 
-function Button({ label, onClick }) {
+function Button({ 
+  label, 
+  onClick, 
+  type = 'button', 
+  disabled = false, 
+  className = '', 
+  children,
+  ...props 
+}) {
+  // Support both 'label' prop and children
+  const buttonText = children || label;
+  
   return (
     <button
+      type={type}
       onClick={onClick}
-      className="
+      disabled={disabled}
+      className={className || `
         rounded-md
         border
         border-slate-300
@@ -16,9 +29,10 @@ function Button({ label, onClick }) {
         text-slate-900
         hover:bg-slate-100
         transition
-      "
+      `}
+      {...props}
     >
-      {label}
+      {buttonText}
     </button>
   );
 }

@@ -7,6 +7,10 @@ export const modules = [
     label: 'FINANCE',
     path: 'finance',
   },
+    {
+      label: 'LEAVE',
+      path: 'leave',
+    },
   {
     label: 'TRAINING',
     path: 'training',
